@@ -1,0 +1,21 @@
+{
+  "name": "dm_rat",
+  "plugin": "/Library/Audio/Plug-Ins/VST3/dm-Rat.vst3",
+  "license_note": "Open-source circuit model by Dave Mollen (github.com/davemollen/dm-Rat, GPL-3.0).",
+  "sample_rate": 48000,
+  "fixed": {},
+  "knobs": [
+    {
+      "name": "distortion",
+      "param": "distortion"
+    },
+    {
+      "name": "filter",
+      "param": "filter"
+    },
+    {
+      "name": "volume",
+      "param": "volume"
+    }
+  ]
+}

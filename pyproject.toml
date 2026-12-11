@@ -1,0 +1,54 @@
+[project]
+name = "namp"
+version = "0.1.0"
+description = "Reference implementation of the .namp parametric NAM format (numpy only), with optional training tools"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+[project.optional-dependencies]
+# Writing .namp files, training, rendering plugins, `namp render`
+train = [
+    "auraloss>=0.4.0",
+    "neural-amp-modeler>=0.13.0",
+    "pedalboard>=0.9.26",
+    "soundfile>=0.14.0",
+    "torch>=2.15.0",
+]
+
+[project.urls]
+Repository = "https://github.com/vplsdev/namp"
+Specification = "https://github.com/vplsdev/namp/blob/main/FORMAT.md"
+Player = "https://github.com/vplsdev/namp-player"
+
+[project.scripts]
+namp = "namp.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "namp[train]",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.setuptools]
+packages = ["namp"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"]  # zip(strict=...) everywhere would be noise
